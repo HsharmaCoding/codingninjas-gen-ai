@@ -59,3 +59,7 @@ def summarize(request: SummaryRequest):
     except Exception as e:
         print(f"Error during summarization: {e}")
         raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to FastAPI"}
