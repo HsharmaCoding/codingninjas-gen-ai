@@ -60,6 +60,14 @@ def summarize(request: SummaryRequest):
         print(f"Error during summarization: {e}")
         raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
 
+@app.get("/patient/{patient_id}")
+def get_patient(patient_id: int):
+    return {
+        "patient_id": patient_id,
+        "name": "John",
+        "status": "Active"
+    }
+
 @app.get("/")
 def home():
     return {"message": "Welcome to FastAPI"}
